@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fa">
+  <meta name="description" content="A searchable digital library of Tedim hymns.">
+  <title>Tedim Hymn Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Tedim Hymn Library home">
+        <span class="brand-mark">♪</span>
+        <span class="brand-copy"><strong>TEDIM HYMNS</strong><small>DIGITAL SONGBOOK</small></span>
+      </a>
+      <div class="topbar-meta"><span class="status-dot"></span><span>Library edition</span></div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">A COLLECTION OF PRAISE</p>
+          <h1>Words to sing.<br><em>Faith to share.</em></h1>
+          <p class="hero-description">Explore the Tedim hymn collection in a clear, searchable reading experience.</p>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-number" id="hero-song-count">—</span>
+          <span class="stat-label">numbered songs</span>
+          <span class="stat-divider"></span>
+          <span class="stat-number small-stat" id="hero-entry-count">—</span>
+          <span class="stat-label">song arrangements</span>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Hymn library">
+        <aside class="library-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">COLLECTION</p><h2>Song index</h2></div>
+            <span class="count-pill" id="result-count">—</span>
+          </div>
+          <label class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="search-input" type="search" placeholder="Search number, title or lyrics…" autocomplete="off">
+            <kbd>/</kbd>
+          </label>
+          <div class="index-tools">
+            <label class="filter-label" for="sort-select">SORT BY</label>
+            <select id="sort-select">
+              <option value="number">Song number</option>
+              <option value="title">Song title</option>
+            </select>
+          </div>
+          <div class="song-list" id="song-list" aria-label="Songs" role="list">
+            <div class="loading-state">Loading song collection…</div>
+          </div>
+          <p class="list-footnote">Select a song to open its lyrics.</p>
+        </aside>
+
+        <section class="reader-panel" aria-live="polite">
+          <div id="empty-state" class="empty-state">
+            <div class="empty-icon">♫</div>
+            <p class="eyebrow">TEDIM SONGBOOK</p>
+            <h2>Choose a song</h2>
+            <p>Select a title from the index, or search the collection by song number, title or a line of lyrics.</p>
+          </div>
+          <article id="song-view" class="song-view" hidden>
+            <div class="song-toolbar">
+              <span class="song-number-label" id="song-number-label">SONG 001</span>
+              <span class="key-chip" id="key-chip" hidden></span>
+            </div>
+            <h2 class="song-title" id="song-title"></h2>
+            <div class="song-rule"></div>
+            <div id="lyrics-content" class="lyrics-content"></div>
+            <div class="reader-bottom">
+              <span id="song-position"></span>
+              <div class="reader-actions">
+                <button class="text-button" id="previous-song" type="button">← Previous</button>
+                <button class="text-button" id="next-song" type="button">Next →</button>
+              </div>
+            </div>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>TEDIM DIGITAL SONGBOOK</span>
+      <span>Preserving words. Sharing songs.</span>
+    </footer>
+  </div>
+</body>
+</html>
