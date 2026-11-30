@@ -159,5 +159,31 @@
       moveSelection(1);
     }
   });
+
+  // Horizontal swipe navigation on the reading area.
+  // Vertical movement remains native so normal lyric scrolling is unaffected.
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let touchStartTime = 0;
+  const swipeSurface = els.view;
+  swipeSurface.addEventListener("touchstart", event => {
+    if (event.touches.length !== 1) return;
+    const touch = event.touches[0];
+    touchStartX = touch.clientX;
+    touchStartY = touch.clientY;
+    touchStartTime = Date.now();
+  }, { passive: true });
+
+  swipeSurface.addEventListener("touchend", event => {
+    if (event.changedTouches.length !== 1 || !selectedId) return;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - touchStartX;
+    const dy = touch.clientY - touchStartY;
+    const elapsed = Date.now() - touchStartTime;
+    if (Math.abs(dx) < 65 || Math.abs(dx) < Math.abs(dy) * 1.35 || elapsed > 700) return;
+    // Swipe left = next song; swipe right = previous song.
+    moveSelection(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
   init();
 })();
