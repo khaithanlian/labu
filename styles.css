@@ -116,3 +116,139 @@ kbd { padding: 2px 5px; border: 1px solid var(--line); border-radius: 4px; color
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+
+/* Mobile-first interaction refinements */
+html { scroll-behavior: smooth; }
+.song-list { overscroll-behavior: contain; }
+.reader-panel { touch-action: pan-y; }
+.song-view { -webkit-user-select: text; user-select: text; }
+
+@media (max-width: 680px) {
+  body { background: #f4f6f7; }
+  .app-shell { padding: 0 10px; }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    height: 60px;
+    margin: 0 -10px;
+    padding: 0 15px;
+    background: rgba(250,251,252,.96);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(12px);
+  }
+  .brand-mark { width: 34px; height: 34px; }
+  .hero { padding: 28px 4px 20px; gap: 18px; }
+  .hero h1 { font-size: clamp(34px, 10vw, 46px); }
+  .hero-description { max-width: 34ch; margin-top: 10px; font-size: 12px; }
+  .hero-stat { padding: 10px 13px; border-radius: 10px; }
+  .stat-number { font-size: 23px; }
+  .small-stat { font-size: 19px; }
+  .stat-label { font-size: 10px; }
+
+  .workspace {
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+    border-radius: 13px;
+  }
+  .library-panel {
+    position: relative;
+    z-index: 5;
+    padding: 17px 13px 12px;
+    border-bottom: 1px solid var(--line);
+    border-radius: 13px 13px 0 0;
+  }
+  .panel-heading { margin-bottom: 12px; }
+  .panel-heading h2 { font-size: 21px; }
+  .search-box {
+    position: sticky;
+    top: 66px;
+    z-index: 8;
+    height: 48px;
+    gap: 10px;
+    padding: 0 13px;
+    border-color: #dce2e6;
+    border-radius: 11px;
+    box-shadow: 0 3px 12px rgba(25,40,52,.04);
+  }
+  .search-box input { font-size: 13px; }
+  .search-box input::placeholder { color: #89939d; }
+  .search-icon { font-size: 20px; }
+  .index-tools { padding: 12px 2px 7px; }
+  .index-tools select { font-size: 11px; }
+  .song-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-height: 0;
+    max-height: 220px;
+    padding: 0 2px 2px 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .song-item {
+    flex: 0 0 auto;
+    min-height: 42px;
+    grid-template-columns: 42px minmax(0,1fr) auto;
+    gap: 8px;
+    padding: 9px 9px;
+    border-radius: 7px;
+  }
+  .item-number { font-size: 11px; }
+  .item-title { font-size: 12px; }
+  .item-key { display: inline; font-size: 10px; }
+  .list-footnote { margin: 7px 1px 0; font-size: 9px; }
+
+  .reader-panel {
+    min-height: 390px;
+    padding: 28px 18px 19px;
+    border-radius: 0 0 13px 13px;
+  }
+  .empty-state { margin: 38px auto; }
+  .empty-icon { width: 54px; height: 54px; margin-bottom: 17px; font-size: 25px; }
+  .empty-state h2 { font-size: 26px; }
+  .empty-state > p:last-child { font-size: 12px; }
+  .song-toolbar { position: relative; }
+  .song-number-label { font-size: 9px; }
+  .song-title { margin: 13px 0 17px; font-size: clamp(25px, 7vw, 33px); }
+  .song-rule { margin-bottom: 25px; }
+  .lyrics-content {
+    font-size: 17px;
+    line-height: 1.95;
+    overflow-wrap: anywhere;
+  }
+  .verse-block { margin-bottom: 25px; }
+  .chorus-block { margin: 27px 0; padding: 16px 17px; }
+  .reader-bottom { margin-top: 34px; padding-top: 14px; }
+  .reader-actions { width: 100%; }
+  .text-button {
+    flex: 1;
+    min-height: 42px;
+    font-size: 11px;
+  }
+  .footer { padding: 17px 3px 22px; }
+}
+@media (max-width: 380px) {
+  .topbar-meta { display: none; }
+  .hero h1 { font-size: 34px; }
+  .hero-stat { grid-template-columns: auto 1fr auto 1fr; column-gap: 7px; }
+  .stat-label { font-size: 9px; }
+  .reader-panel { padding-right: 15px; padding-left: 15px; }
+  .lyrics-content { font-size: 16px; }
+}
+
+
+/* Visitor statistics — added without changing the existing layout. */
+.visitor-stats {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  letter-spacing: .04em;
+}
+.visitor-stats strong { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+@media (max-width: 680px) {
+  .visitor-stats { line-height: 1.8; }
+}
